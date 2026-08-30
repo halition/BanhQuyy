@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mạch Việt - Bánh quy tam giác mạch</title>
+  <link rel="stylesheet" href="output.css">
+</head>
+
+<!-- group/page: để các panel bên dưới "nhìn thấy" checkbox nào đang được tick -->
+<body class="group/page font-main text-ink leading-relaxed bg-cream">
+
+  <!-- ================= HEADER ================= -->
+  <header class="site-header sticky top-0 z-1000 flex items-center justify-between px-10 py-2 bg-cream text-ink border-b border-line-soft">
+    <div>
+      <img src="logo_machviet.png" class="logo-main block w-32.5 h-auto" alt="Logo Bánh Mạch Việt">
+    </div>
+
+    <nav>
+      <!-- Mobile: ẩn, chỉ hiện khi #menuToggle được tick. Desktop (md): luôn hiện, nằm ngang -->
+      <ul id="navMenu"
+          class="nav-menu hidden max-md:group-has-[#menuToggle:checked]/page:flex
+                 absolute top-[85%] left-0 w-full box-border flex-col gap-3
+                 list-none overflow-hidden bg-cream px-10 py-4
+                 border-b border-line-soft shadow-menu
+                 md:static md:flex md:flex-row md:w-auto md:gap-75
+                 md:p-0 md:mt-0 md:border-b-0 md:shadow-none md:text-[18px]">
+        <li><a href="#gioi-thieu"  class="font-semibold no-underline text-ink cursor-pointer transition-colors duration-200 hover:text-accent">Giới thiệu</a></li>
+        <li><a href="#thanh-phan"  class="font-semibold no-underline text-ink cursor-pointer transition-colors duration-200 hover:text-accent">Sản phẩm</a></li>
+        <li><label for="cartToggle" class="font-semibold no-underline text-ink cursor-pointer transition-colors duration-200 hover:text-accent">Đặt hàng</label></li>
+      </ul>
+    </nav>
+
+    <div class="header-actions flex items-center gap-4">
+      <!-- checkbox ẩn: khi được tick -> CSS sẽ tự mở giỏ hàng, không cần JS -->
+      <input type="checkbox" id="cartToggle" class="hidden-toggle hidden">
+      <label for="cartToggle" aria-label="Giỏ hàng"
+             class="cart-btn relative flex items-center justify-center w-10 h-10 rounded-full
+                    bg-primary text-cream text-[1.2rem] leading-none border-none
+                    cursor-pointer select-none shadow-btn
+                    transition-[background,transform] duration-200
+                    hover:bg-primary-dark hover:-translate-y-0.5">
+        <svg class="cart-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <circle cx="9" cy="21" r="1"></circle>
+          <circle cx="20" cy="21" r="1"></circle>
+          <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+        </svg>
+        <span id="cartBadge"
+              class="cart-badge absolute -top-2 -right-2.5 flex items-center justify-center
+                     min-w-4.5 h-4.5 px-1 rounded-full bg-accent
+                     text-white text-[0.7rem] font-bold">0</span>
+      </label>
+
+      <!-- checkbox ẩn: khi được tick -> CSS sẽ tự mở menu mobile, không cần JS -->
+      <input type="checkbox" id="menuToggle" class="hidden-toggle hidden">
+      <label for="menuToggle" aria-label="Mở menu"
+             class="menu-toggle flex md:hidden items-center justify-center z-1000
+                    text-[1.8rem] text-primary cursor-pointer select-none">☰</label>
+    </div>
+  </header>
+
+  <!-- ================= TOAST THÔNG BÁO (class do JS bật/tắt) ================= -->
+  <div class="toast-notification" id="toastNotification">
+    ✔ Thêm vào giỏ hàng thành công
+  </div>
+
+  <main>
+
+  <!-- ================= HERO SECTION ================= -->
+  <section id="gioi-thieu" class="hero px-8 py-20 text-center bg-sand">
+
+    <h1 class="mb-6 text-[2.2rem] text-primary font-bold">Mạch Việt - Sắc Hoa Tam Giác Mạch, Đón Vị Ngon Tinh Sạch.</h1>
+
+    <div class="hero-row mx-auto mb-2.5 flex items-center gap-10 px-5 max-w-325 text-justify max-md:flex-col">
+      <p class="flex-2 min-w-0 m-0 text-[1.1rem] text-[#5c4d42] text-justify max-md:order-2">Khởi nguồn từ những cánh đồng hoa tam giác mạch trải dài giữa lòng cao nguyên đá Hà Giang, Mạch Việt mang đến dòng bánh quy thủ công cao cấp - sự giao thoa hoàn hảo giữa hương vị bản địa mộc mạc và xu hướng ẩm thực hiện đại.
+        <br>
+        <br><b>Nguyên liệu tinh tuyển từ đá xám:</b> Từng hạt tam giác mạch được chọn lọc khắt khe từ vùng cao nguyên đá Hà Giang, giữ trọn vẹn nguồn dinh dưỡng tự nhiên và hương vị mộc mạc của đất trời
+        <br><b>Hương vị tinh tế:</b> Sự kết hợp hài hòa giữa hương vị truyền thống và sáng tạo hiện đại, mang đến trải nghiệm ẩm thực độc đáo và tinh tế.
+        <br><b>Lành mạnh cho lối sống tinh tế: </b>Định hình chuẩn mực ăn vặt "Eat Clean" thế hệ mới với công thức ít ngọt, giàu chất xơ và khoáng chất, là người bạn đồng hành hoàn hảo cho vóc dáng và sức khỏe của bạn.
+        <br><b>Món quà gói trọn hương sắc rẻo cao:</b> Không chỉ là một món bánh ngon, mỗi hộp Mạch Việt là một tác phẩm chứa đựng nét đẹp văn hóa vùng cao, được thiết kế tinh tế để trở thành món quà tặng sang trọng, ý nghĩa.</p>
+      <img src="hat.png" alt="Hạt Tam Giác Mạch"
+           class="hero-image flex-1 min-w-0 w-full h-auto rounded-lg max-md:-order-1 max-md:max-w-100">
+    </div>
+
+    <img src="anh.png" alt="Mạch Việt - Sắc Hoa Tam Giác Mạch, Đón Vị Ngon Tinh Sạch."
+         class="hero-imag block mx-auto w-[80%] h-auto max-w-350 rounded-[50px]">
+    <br>
+    <label for="cartToggle" id="ctaButton"
+           class="cta-button inline-block px-7 py-3.5 rounded-lg bg-accent text-white
+                  text-base font-bold no-underline border-none cursor-pointer select-none
+                  transition-[background,transform] duration-200
+                  hover:bg-accent-dark hover:-translate-y-0.5">ĐẶT HÀNG NGAY</label>
+  </section>
+
+  <!-- ================= FEATURES SECTION ================= -->
+  <section id="thanh-phan" class="features mx-auto box-border max-w-325 px-8 py-16">
+    <h2 class="mb-2.5 text-center text-[1.8rem] text-primary font-bold">Sản phẩm</h2>
+    <h3 class="mb-10 text-center text-[1.8rem] text-ink">Đồng giá: 10.000 VNĐ</h3>
+
+    <div class="feature-grid grid grid-cols-1 gap-6 md:grid-cols-3">
+
+      <!-- ---------- Thẻ 1: Matcha ---------- -->
+      <article class="feature-card group/card relative flex flex-col p-7 bg-white border border-line rounded-xl
+                      transition-[box-shadow,transform] duration-200
+                      hover:-translate-y-0.75 hover:shadow-card">
+        <h4 class="mt-1.25 mb-3 text-center text-xl text-primary"><b>Matcha Bùi Thơm <br></b>Sống xanh nhẹ nhàng</h4>
+
+        <p class="text-justify">Giòn xốp nhẹ tênh, đượm vị chát dịu của matcha thượng hạng trên nền cốt bánh tam giác mạch bùi béo.</p>
+        <img src="vi1.png" alt="Matcha Bùi Thơm" class="vi1 w-full h-auto max-w-200 rounded-lg">
+
+        <div class="card-actions flex justify-center mt-4">
+          <!-- checkbox ẩn: khi được tick -> panel chi tiết của ĐÚNG thẻ này hiện ra -->
+          <input type="checkbox" id="detail-matcha" class="hidden-toggle hidden">
+          <label for="detail-matcha"
+                 class="detail-btn inline-block px-6 py-3 rounded-lg bg-primary text-white
+                        text-[0.95rem] font-bold border-none cursor-pointer select-none
+                        transition-[background,transform] duration-200
+                        hover:bg-primary-dark hover:-translate-y-0.5">Chi tiết</label>
+        </div>
+
+        <div class="detail-panel hidden group-has-checked/card:block absolute inset-0 z-10 box-border
+                    w-full h-full p-7 bg-cream rounded-xl shadow-panel
+                    text-justify overflow-y-auto overflow-x-hidden">
+          <label for="detail-matcha" aria-label="Đóng"
+                 class="detail-panel-close absolute top-3 right-4 text-[1.6rem] leading-none text-primary cursor-pointer select-none">&times;</label>
+          <img src="matcha.png" alt="Matcha Bùi Thơm" class="matcha w-[85%] h-auto max-w-50 p-2.5 mx-auto mb-5">
+          <p class="mb-3 text-ink"><b>Thành phần:</b> 45% bột tam giác mạch, bột mì, bơ lạt, 5% bột matcha Nhật Bản, đường thốt nốt, trứng gà, muối biển, bột nở, vani.</p>
+          <p class="mb-3 text-ink"><b>Năng lượng:</b> ~85 kcal/cái (20g).</p>
+
+          <div class="qty-control-group flex flex-wrap items-center justify-start gap-3 mt-5 pt-5 border-t border-line">
+            <p><b>Số lượng</b></p>
+            <div class="qty-control" data-product="matcha">
+              <button class="qty-btn qty-minus" aria-label="Giảm số lượng">-</button>
+              <span class="qty-value">0</span>
+              <button class="qty-btn qty-plus" aria-label="Tăng số lượng">+</button>
+            </div>
+            <button aria-label="Thêm vào giỏ hàng"
+                    class="add-to-cart-btn flex items-center gap-2 px-4.5 py-2.5 rounded-lg
+                           bg-accent text-white text-[0.9rem] font-bold border-none
+                           cursor-pointer whitespace-nowrap shadow-accent
+                           transition-[background,transform] duration-200
+                           hover:bg-accent-dark hover:-translate-y-0.5">
+              <svg class="cart-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+              </svg>
+              <span>Thêm vào giỏ hàng</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ---------- Thẻ 2: Choco ---------- -->
+      <article class="feature-card group/card relative flex flex-col p-7 bg-white border border-line rounded-xl
+                      transition-[box-shadow,transform] duration-200
+                      hover:-translate-y-0.75 hover:shadow-card">
+        <h4 class="mt-1.25 mb-3 text-center text-xl text-primary"><b>Choco Chip Nồng Nàn<br></b>Chiều chuộng vị giác</h4>
+
+        <p class="text-justify">Sắc sảo và quyến rũ. Vị đắng nhẹ, ngọt hậu của sô-cô-la chip tan chảy quyện chặt vào lớp vỏ bánh giòn rụm.</p>
+        <img src="vi2.png" alt="Choco Chip Nồng Nàn" class="vi2 w-full h-auto max-w-200 rounded-lg">
+
+        <div class="card-actions flex justify-center mt-4">
+          <input type="checkbox" id="detail-choco" class="hidden-toggle hidden">
+          <label for="detail-choco"
+                 class="detail-btn inline-block px-6 py-3 rounded-lg bg-primary text-white
+                        text-[0.95rem] font-bold border-none cursor-pointer select-none
+                        transition-[background,transform] duration-200
+                        hover:bg-primary-dark hover:-translate-y-0.5">Chi tiết</label>
+        </div>
+
+        <div class="detail-panel hidden group-has-checked/card:block absolute inset-0 z-10 box-border
+                    w-full h-full p-7 bg-cream rounded-xl shadow-panel
+                    text-justify overflow-y-auto overflow-x-hidden">
+          <label for="detail-choco" aria-label="Đóng"
+                 class="detail-panel-close absolute top-3 right-4 text-[1.6rem] leading-none text-primary cursor-pointer select-none">&times;</label>
+          <img src="choco.png" alt="Choco Chip Nồng Nàn" class="choco w-[85%] h-auto max-w-50 p-2.5 mx-auto mb-5">
+          <p class="mb-3 text-ink"><b>Thành phần:</b> 42% bột tam giác mạch, bột mì, 15% chocolate chip (ca cao 55%), bơ lạt, đường nâu, trứng gà, bột ca cao, muối biển, bột nở, vani.</p>
+          <p class="mb-3 text-ink"><b>Năng lượng:</b> ~95 kcal/cái (20g).</p>
+
+          <div class="qty-control-group flex flex-wrap items-center justify-start gap-3 mt-5 pt-5 border-t border-line">
+            <p><b>Số lượng</b></p>
+            <div class="qty-control" data-product="choco">
+              <button class="qty-btn qty-minus" aria-label="Giảm số lượng">-</button>
+              <span class="qty-value">0</span>
+              <button class="qty-btn qty-plus" aria-label="Tăng số lượng">+</button>
+            </div>
+            <button aria-label="Thêm vào giỏ hàng"
+                    class="add-to-cart-btn flex items-center gap-2 px-4.5 py-2.5 rounded-lg
+                           bg-accent text-white text-[0.9rem] font-bold border-none
+                           cursor-pointer whitespace-nowrap shadow-accent
+                           transition-[background,transform] duration-200
+                           hover:bg-accent-dark hover:-translate-y-0.5">
+              <svg class="cart-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+              </svg>
+              <span>Thêm vào giỏ hàng</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+      <!-- ---------- Thẻ 3: Muối biển ---------- -->
+      <article class="feature-card group/card relative flex flex-col p-7 bg-white border border-line rounded-xl
+                      transition-[box-shadow,transform] duration-200
+                      hover:-translate-y-0.75 hover:shadow-card">
+        <h4 class="mt-1.25 mb-3 text-center text-xl text-primary"><b>Muối Biển Thảo Mộc<br></b>Phá cách lạ miệng</h4>
+
+        <p class="text-justify">Sự kết hợp độc đáo giữa vị mặn thanh của muối biển lấp lánh và hương thơm nồng nàn từ thảo mộc châu Âu sấy.</p>
+        <img src="vi3.png" alt="Muối Biển Thảo Mộc" class="vi3 w-full h-auto max-w-200 rounded-lg">
+
+        <div class="card-actions flex justify-center mt-4">
+          <input type="checkbox" id="detail-muoibien" class="hidden-toggle hidden">
+          <label for="detail-muoibien"
+                 class="detail-btn inline-block px-6 py-3 rounded-lg bg-primary text-white
+                        text-[0.95rem] font-bold border-none cursor-pointer select-none
+                        transition-[background,transform] duration-200
+                        hover:bg-primary-dark hover:-translate-y-0.5">Chi tiết</label>
+        </div>
+
+        <div class="detail-panel hidden group-has-checked/card:block absolute inset-0 z-10 box-border
+                    w-full h-full p-7 bg-cream rounded-xl shadow-panel
+                    text-justify overflow-y-auto overflow-x-hidden">
+          <label for="detail-muoibien" aria-label="Đóng"
+                 class="detail-panel-close absolute top-3 right-4 text-[1.6rem] leading-none text-primary cursor-pointer select-none">&times;</label>
+          <img src="muoi.png" alt="Muối Biển Thảo Mộc" class="muoi w-[85%] h-auto max-w-50 p-2.5 mx-auto mb-5">
+          <p class="mb-3 text-ink"><b>Thành phần:</b> 48% bột tam giác mạch, bột mì, bơ lạt, hạt hướng dương, hạt bí, 3% thảo mộc châu Âu sấy khô (hương thảo, húng tây), 2% muối biển tinh thể, đường thốt nốt, bột nở, vani.</p>
+          <p class="mb-3 text-ink"><b>Năng lượng:</b> ~80 kcal/cái (20g).</p>
+
+          <div class="qty-control-group flex flex-wrap items-center justify-start gap-3 mt-5 pt-5 border-t border-line">
+            <p><b>Số lượng</b></p>
+            <div class="qty-control" data-product="muoibien">
+              <button class="qty-btn qty-minus" aria-label="Giảm số lượng">-</button>
+              <span class="qty-value">0</span>
+              <button class="qty-btn qty-plus" aria-label="Tăng số lượng">+</button>
+            </div>
+            <button aria-label="Thêm vào giỏ hàng"
+                    class="add-to-cart-btn flex items-center gap-2 px-4.5 py-2.5 rounded-lg
+                           bg-accent text-white text-[0.9rem] font-bold border-none
+                           cursor-pointer whitespace-nowrap shadow-accent
+                           transition-[background,transform] duration-200
+                           hover:bg-accent-dark hover:-translate-y-0.5">
+              <svg class="cart-icon" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="9" cy="21" r="1"></circle>
+                <circle cx="20" cy="21" r="1"></circle>
+                <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"></path>
+              </svg>
+              <span>Thêm vào giỏ hàng</span>
+            </button>
+          </div>
+        </div>
+      </article>
+
+    </div>
+  </section>
+  </main>
+
+  <!-- ================= FOOTER ================= -->
+  <footer class="px-8 py-8 text-center bg-primary text-[#f7f4ee] text-[0.9rem]">
+    <p>&copy; 2026 Mạch Việt. Liên hệ: nosupport@machviet.vn | 123 Đường ABC, Hà Nội</p>
+  </footer>
+
+  <button id="scrollTopBtn" aria-label="Lên đầu trang">↑</button>
+
+  <!-- ================= CART PANEL (xổ ra bên phải) ================= -->
+  <label for="cartToggle" id="cartOverlay" aria-hidden="true"
+         class="cart-overlay fixed inset-0 z-1050 cursor-pointer bg-[rgba(61,43,31,0.45)]
+                invisible opacity-0 transition-[opacity,visibility] duration-300
+                group-has-[#cartToggle:checked]/page:visible
+                group-has-[#cartToggle:checked]/page:opacity-100"></label>
+
+  <aside id="cartPanel"
+         class="cart-panel fixed top-0 -right-full h-screen w-85 max-w-[85vw] z-1100
+                flex flex-col bg-cream shadow-drawer
+                transition-[right] duration-300
+                group-has-[#cartToggle:checked]/page:right-0">
+    <div class="cart-panel-header flex items-center justify-between px-6 py-5 border-b border-line">
+      <h3 class="text-[1.2rem] text-primary">Giỏ hàng của bạn</h3>
+      <label for="cartToggle" aria-label="Đóng giỏ hàng"
+             class="cart-panel-close text-[1.6rem] leading-none text-primary cursor-pointer select-none">&times;</label>
+    </div>
+
+    <div id="cartPanelBody" class="cart-panel-body flex-1 overflow-y-auto px-6 py-5">
+      <p class="cart-empty">Giỏ hàng đang trống. Hãy chọn số lượng sản phẩm bạn thích!</p>
+    </div>
+
+    <div class="cart-panel-footer px-6 py-5 border-t border-line">
+      <div class="cart-total-row flex items-center justify-between mb-3 text-base font-bold text-primary">
+        <span>Tổng tiền</span>
+        <span id="cartTotalPrice">0 VNĐ</span>
+      </div>
+      <button id="cartOrderBtn" type="button"
+              class="cart-order-btn w-full py-3.5 rounded-lg bg-primary text-white text-base font-bold
+                     border-none cursor-pointer transition-colors duration-200
+                     hover:bg-primary-dark">Đặt hàng</button>
+    </div>
+  </aside>
+
+  <!-- ================= ORDER FORM MODAL ================= -->
+  <input type="checkbox" id="orderFormToggle" class="hidden-toggle hidden">
+
+  <label for="orderFormToggle" id="orderFormOverlay" aria-hidden="true"
+         class="order-form-overlay fixed inset-0 z-1150 cursor-pointer bg-[rgba(61,43,31,0.45)]
+                invisible opacity-0 transition-[opacity,visibility] duration-300
+                group-has-[#orderFormToggle:checked]/page:visible
+                group-has-[#orderFormToggle:checked]/page:opacity-100"></label>
+
+  <aside id="orderFormModal"
+         class="order-form-modal fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-[48%]
+                w-150 max-w-[90vw] max-h-[85vh] z-1200
+                flex flex-col bg-cream rounded-xl shadow-modal
+                invisible opacity-0 transition-all duration-300
+                group-has-[#orderFormToggle:checked]/page:visible
+                group-has-[#orderFormToggle:checked]/page:opacity-100
+                group-has-[#orderFormToggle:checked]/page:-translate-y-1/2">
+    <div class="order-form-header flex items-center justify-between px-6 py-5 border-b border-line">
+      <h3 class="text-[1.2rem] text-primary">Thông tin đặt hàng</h3>
+      <label for="orderFormToggle" aria-label="Đóng"
+             class="order-form-close text-[1.6rem] leading-none text-primary cursor-pointer select-none">&times;</label>
+    </div>
+
+    <div class="order-form-body px-3 py-2.5 text-center overflow-y-auto">
+      <!-- JS chèn danh sách sản phẩm đã chọn vào đây -->
+      <div class="order-summary" id="orderSummary"></div>
+
+      <p class="text-[0.95rem] text-[#5c4d42] py-3.5">Vui lòng điền thông tin của bạn vào biểu mẫu bên dưới.</p>
+
+      <form id="contactForm" novalidate class="max-w-100 mx-auto flex flex-col gap-1.5">
+        <input type="text" id="name" placeholder="Họ tên"
+               class="p-3 min-h-7.5 rounded-md border border-line bg-white font-[inherit]
+                      focus:outline-none focus:border-accent">
+        <p class="error-message" id="errorName"></p>
+
+        <input type="email" id="email" placeholder="Email"
+               class="p-3 min-h-7.5 rounded-md border border-line bg-white font-[inherit]
+                      focus:outline-none focus:border-accent">
+        <p class="error-message" id="errorEmail"></p>
+
+        <input type="tel" id="phone" placeholder="Số điện thoại"
+               class="p-3 min-h-7.5 rounded-md border border-line bg-white font-[inherit]
+                      focus:outline-none focus:border-accent">
+        <p class="error-message" id="errorPhone"></p>
+
+        <input type="text" id="address" placeholder="Địa chỉ"
+               class="p-3 min-h-7.5 rounded-md border border-line bg-white font-[inherit]
+                      focus:outline-none focus:border-accent">
+        <p class="error-message" id="errorAddress"></p>
+
+        <textarea id="message" placeholder="Lời nhắn (không bắt buộc)"
+                  class="p-3 min-h-7.5 rounded-md border border-line bg-white font-[inherit]
+                         resize-none focus:outline-none focus:border-accent"></textarea>
+
+        <p class="text-[0.95rem] text-[#5c4d42]">Chúng tôi sẽ liên hệ xác nhận đơn hàng <br> trong thời gian sớm nhất.</p>
+
+        <button type="submit"
+                class="p-3 mt-6 rounded-md bg-primary text-white font-bold border-none
+                       cursor-pointer transition-colors duration-200 hover:bg-primary-dark">Đặt hàng</button>
+
+        <!-- Thông báo chung: dùng khi thiếu thông tin hoặc đặt hàng thành công -->
+        <p class="error-message" id="errorMessage"></p>
+      </form>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>

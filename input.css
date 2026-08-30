@@ -1,0 +1,128 @@
+@import "tailwindcss";
+
+/* ============================================================
+   1. DESIGN TOKEN  (thay cho khối :root cũ)
+   Tailwind v4 tự sinh ra class từ các biến này:
+   --color-primary  ->  bg-primary / text-primary / border-primary
+   --shadow-btn     ->  shadow-btn
+   --font-main      ->  font-main
+   ============================================================ */
+@theme {
+  --color-primary: #5c3a21;        /* --color-primary  */
+  --color-primary-dark: #462c19;   /* màu hover của primary */
+  --color-accent: #c85a17;         /* --color-accent   */
+  --color-accent-dark: #a0440f;    /* màu hover của accent  */
+  --color-ink: #3d2b1f;            /* --color-text     */
+  --color-cream: #fdfaf4;          /* --color-bg-light */
+  --color-sand: #f5eedf;           /* nền hero, nền tóm tắt đơn */
+  --color-line: #ebdcc5;           /* viền chung */
+  --color-line-soft: #e8dfd0;      /* viền header */
+
+  --font-main: 'Segoe UI', Tahoma, sans-serif;
+
+  --shadow-btn: 0 4px 12px rgba(92, 58, 33, 0.25);
+  --shadow-accent: 0 4px 12px rgba(200, 90, 23, 0.25);
+  --shadow-card: 0 6px 18px rgba(92, 58, 33, 0.08);
+  --shadow-panel: 0 8px 20px rgba(92, 58, 33, 0.15);
+  --shadow-drawer: -6px 0 24px rgba(92, 58, 33, 0.2);
+  --shadow-modal: 0 12px 32px rgba(92, 58, 33, 0.3);
+  --shadow-menu: 0 8px 16px rgba(92, 58, 33, 0.1);
+}
+
+/* ============================================================
+   2. COMPONENT
+   Chỉ giữ lại những class mà JavaScript đụng tới:
+   - class do script.js tự sinh ra HTML (giỏ hàng, tóm tắt đơn)
+   - class trạng thái do JS bật/tắt (.show, .input-error)
+   Phần còn lại đã chuyển hết thành utility trong index.html.
+   ============================================================ */
+@layer components {
+
+  /* ---- Toast: JS thêm/bớt class .show ---- */
+  .toast-notification {
+    @apply fixed top-27.5 right-10 z-1200 px-5 py-3 rounded-none
+           bg-primary text-white text-[0.9rem] font-semibold shadow-modal
+           invisible opacity-0 -translate-y-2.5
+           transition-[opacity,transform,visibility] duration-300
+           max-md:left-4 max-md:right-4 max-md:text-center;
+  }
+  .toast-notification.show {
+    @apply visible opacity-100 translate-y-0;
+  }
+
+  /* ---- Nút lên đầu trang: JS đổi display bằng inline style ---- */
+  #scrollTopBtn {
+    @apply fixed bottom-8 right-8 z-999 w-12 h-12 rounded-full
+           bg-primary text-white text-[1.3rem] border-none cursor-pointer
+           items-center justify-center shadow-[0_4px_12px_rgba(92,58,33,0.3)]
+           transition-[background,transform] duration-200
+           hover:bg-primary-dark hover:-translate-y-0.75;
+    display: none;               /* JS sẽ set display:flex khi cuộn xuống */
+  }
+
+  /* ---- Bộ đếm số lượng (dùng cả trong thẻ sản phẩm lẫn giỏ hàng) ---- */
+  .qty-control {
+    @apply flex items-center gap-2.5 border border-line rounded-lg px-2.5 py-1.5;
+  }
+  .qty-btn {
+    @apply w-5.5 h-5.5 flex items-center justify-center bg-transparent
+           border-none text-[1.1rem] font-bold leading-none text-primary
+           cursor-pointer hover:text-accent;
+  }
+  .qty-value {
+    @apply min-w-4.5 text-center font-semibold;
+  }
+
+  /* ---- Nội dung giỏ hàng: do JS render ra ---- */
+  .cart-empty {
+    @apply mt-6 text-center text-[0.95rem] text-[#8a7663];
+  }
+  .cart-item {
+    @apply flex items-center justify-between gap-2.5 py-3
+           border-b border-[#f0e6d4];
+  }
+  .cart-item-name {
+    @apply flex-1 font-semibold text-ink;
+  }
+  .cart-item-delete {
+    @apply flex items-center justify-center shrink-0 w-7 h-7 rounded-full
+           bg-transparent border-none text-[#b0522d] cursor-pointer
+           transition-[background,color] duration-200
+           hover:bg-sand hover:text-[#c0392b];
+  }
+
+  /* ---- Tóm tắt đơn hàng trong modal: do JS render ra ---- */
+  .order-summary {
+    @apply max-w-100 mx-auto mt-3 mb-5 px-4 py-3.5 text-left
+           bg-sand border border-line rounded-lg;
+  }
+  .order-summary-title {
+    @apply mb-2 font-bold text-primary text-[0.9rem];
+  }
+  .order-summary-item {
+    @apply flex items-center justify-between gap-2.5 py-1.5
+           border-t border-[#e8dbc2] text-[0.92rem] text-ink;
+  }
+  .order-summary-item-qty {
+    @apply font-semibold text-[#8a6a45] whitespace-nowrap;
+  }
+  .order-summary-total {
+    @apply flex justify-between mt-2 pt-2 border-t border-[#d9c8a8]
+           font-bold text-primary text-[0.92rem];
+  }
+  .order-summary-empty {
+    @apply text-center text-[0.9rem] text-[#8a7663];
+  }
+
+  /* ---- Báo lỗi form: JS thêm/bớt .input-error ---- */
+  .error-message {
+    @apply m-0 min-h-[1em] text-left text-[0.85rem] text-[#c0392b];
+  }
+  #contactForm input.input-error,
+  #contactForm input.input-error:focus {
+    @apply border-[#c0392b];
+  }
+  #errorMessage {
+    @apply mt-2 text-center text-[0.95rem];
+  }
+}
